@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZILAN-M MMC — polad katanka və məftil çubuğu üzrə əlaqə və məlumat.">
+  <title>ZILAN-M MMC | Polad Katanka</title>
+  <style>
+    :root {
+      --bg: #0b1118;
+      --panel: #121c27;
+      --muted: #a9b5c2;
+      --text: #f4f7fa;
+      --accent: #e6a23c;
+      --line: rgba(255, 255, 255, .12)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .wrap {
+      width: min(1140px, 92%);
+      margin: auto
+    }
+
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      border-bottom: 1px solid rgba(255, 255, 255, .13)
+    }
+
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-size: 21px
+    }
+
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+      border: 2px solid var(--accent);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 900
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 30px;
+      color: #e1e6ec;
+      font-size: 14px
+    }
+
+    .navlinks a:hover {
+      color: var(--accent)
+    }
+
+    .hero {
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg, rgba(7, 13, 20, .97) 0%, rgba(7, 13, 20, .82) 45%, rgba(7, 13, 20, .25) 100%), url('https://5.imimg.com/data5/HN/JJ/MY-33050382/wire-rod.jpg') center/cover no-repeat
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, var(--bg), transparent 22%);
+      pointer-events: none
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 150px 0 110px;
+      max-width: 690px
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 1.05;
+      margin: 18px 0 22px;
+      letter-spacing: -1.8px
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #d1d9e1;
+      max-width: 570px;
+      margin: 0 0 32px
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #17130d
+    }
+
+    .btn-primary:hover {
+      background: #f1b65b;
+      transform: translateY(-2px)
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, .45);
+      color: #fff
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    section {
+      padding: 88px 0
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      font-weight: 800;
+      text-transform: uppercase
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.15;
+      margin: 12px 0 18px;
+      letter-spacing: -.7px
+    }
+
+    .intro {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 16px
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center
+    }
+
+    .about-photo {
+      height: 410px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--line)
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .about-copy p {
+      color: var(--muted)
+    }
+
+    .products {
+      background: #0e1721
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 18px;
+      margin-top: 35px
+    }
+
+    .gallery figure {
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      overflow: hidden
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      display: block;
+      transition: transform .45s
+    }
+
+    .gallery figure:hover img {
+      transform: scale(1.04)
+    }
+
+    .gallery figcaption {
+      padding: 15px 17px;
+      color: #dfe6ed;
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .uses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 34px
+    }
+
+    .use {
+      padding: 25px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 4px
+    }
+
+    .use-num {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 1px
+    }
+
+    .use h3 {
+      font-size: 18px;
+      margin: 10px 0 7px
+    }
+
+    .use p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .contact {
+      background: linear-gradient(135deg, #172330, #0d151e);
+      border-top: 1px solid var(--line)
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: start
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px
+    }
+
+    .contact-item {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .03);
+      border-radius: 4px
+    }
+
+    .contact-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      margin-bottom: 5px
+    }
+
+    .contact-item a {
+      font-size: 19px;
+      font-weight: 700
+    }
+
+    .contact-item a:hover {
+      color: var(--accent)
+    }
+
+    .contact-note {
+      padding: 30px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--line);
+      border-radius: 4px
+    }
+
+    .contact-note p {
+      color: var(--muted)
+    }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--line);
+      color: #8794a2;
+      font-size: 13px
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    @media(max-width:760px) {
+      .nav {
+        height: 70px
+      }
+
+      .navlinks {
+        gap: 14px;
+        font-size: 12px
+      }
+
+      .navlinks a:nth-child(2) {
+        display: none
+      }
+
+      .hero {
+        min-height: 630px
+      }
+
+      .hero-content {
+        padding-top: 130px
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px
+      }
+
+      .about-photo {
+        height: 300px
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .gallery figure:first-child {
+        grid-column: span 2
+      }
+
+      .uses-grid {
+        grid-template-columns: 1fr
+      }
+
+      .gallery img {
+        height: 210px
+      }
+    }
+
+    @media(max-width:420px) {
+      .brand {
+        font-size: 17px
+      }
+
+      .navlinks {
+        gap: 10px
+      }
+
+      .gallery {
+        grid-template-columns: 1fr
+      }
+
+      .gallery figure:first-child {
+        grid-column: auto
+      }
+
+      .gallery img {
+        height: 230px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="brand-mark">Z</span><span>ZILAN-M MMC</span></a>
+      <nav class="navlinks" aria-label="Əsas menyu">
+        <a href="#about">Şirkət</a><a href="#products">Məhsullar</a><a href="#contact">Əlaqə</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-content">
+        <div class="eyebrow">Polad məhsulları</div>
+        <h1>Etibarlı təchizat.<br>Güclü əməkdaşlıq.</h1>
+        <p>ZILAN-M MMC — katanka və polad məftil çubuğu ilə bağlı sorğularınız üçün əlaqə saxlayın. Tələbinizə uyğun
+          məlumatı təqdim etməyə hazırıq.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="tel:+994502104867">İndi zəng edin</a>
+          <a class="btn btn-outline" href="#contact">Əlaqə məlumatları</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <div class="section-kicker">ZILAN-M MMC haqqında</div>
+          <h2>Polad məhsulları üzrə işgüzar tərəfdaşınız</h2>
+          <p>ZILAN-M MMC polad katanka və məftil çubuğu ilə maraqlanan şirkətlər və fərdi müştərilər üçün əlaqə
+            nöqtəsidir.</p>
+          <p>Məhsulun ölçüsü, markası, həcmi və digər tələbləriniz barədə məlumat verin — sorğunuzu müzakirə edək.</p>
+        </div>
+        <div class="about-photo">
+          <img
+            src="https://www.tribune-de-la-siderurgie.fr/images/photos/cours-des-metaux-steel-wire-rod-in-bulk-at-camasteel.jpg?v=2"
+            alt="Anbarda saxlanılan polad katanka rulonları" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="wrap">
+        <div class="section-kicker">Məhsul qalereyası</div>
+        <h2>Polad katanka</h2>
+        <p class="intro">Katanka rulonlarının nümunəvi görüntüləri. Mövcud ölçü, marka və təchizat şərtlərini
+          dəqiqləşdirmək üçün bizimlə əlaqə saxlayın.</p>
+        <div class="gallery">
+          <figure><img src="https://5.imimg.com/data5/HN/JJ/MY-33050382/wire-rod.jpg" alt="Polad katanka rulonları"
+              loading="lazy">
+            <figcaption>Polad katanka rulonları</figcaption>
+          </figure>
+          <figure><img
+              src="https://p.sharinpix.com/3/797f45d/YXBwLnNoYXJpbnBpeC5jb20vaW1hZ2VzL2ZjMmI3MmJlLTI2YzAtNDdlNy1hM2JiLTAyOTM3ZmJhMjkwMS90aHVtYm5haWxzL2Z1bGwtY2RjMTFjZjg2ZjYuanBn/20250722_163247.jpg"
+              alt="Anbarda polad məftil çubuğu" loading="lazy">
+            <figcaption>Anbar və təchizat</figcaption>
+          </figure>
+          <figure><img
+              src="https://icdn.tradew.com/file/201701/1571336/jpg/6600999.jpg?x-oss-process=image%2Fquality%2CQ_90"
+              alt="İstehsalat üçün isti yayılmış katanka" loading="lazy">
+            <figcaption>İsti yayılmış katanka</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-kicker">Tətbiq sahələri</div>
+        <h2>Katankanın istifadə istiqamətləri</h2>
+        <p class="intro">Polad məftil çubuğu müxtəlif sənaye və tikinti məhsullarının istehsalında xammal kimi istifadə
+          olunur.</p>
+        <div class="uses-grid">
+          <article class="use">
+            <div class="use-num">01 / MƏFTİL</div>
+            <h3>Məftil istehsalı</h3>
+            <p>Müxtəlif növ polad məftillərin çəkilməsi və emalı.</p>
+          </article>
+          <article class="use">
+            <div class="use-num">02 / TİKİNTİ</div>
+            <h3>Tikinti materialları</h3>
+            <p>Tikinti və armatur-məftil məhsullarının hazırlanması.</p>
+          </article>
+          <article class="use">
+            <div class="use-num">03 / SƏNAYE</div>
+            <h3>Bərkidici məmulatlar</h3>
+            <p> mismar, bolt və digər metal məmulatların istehsalı.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="section-kicker">Bizimlə əlaqə</div>
+          <h2>Əməkdaşlığa başlayaq</h2>
+          <p class="intro">Qiymət, mövcudluq və məhsul tələbləri barədə məlumat almaq üçün bizə zəng edin və ya e-poçt
+            göndərin.</p>
+          <div class="contact-list">
+            <div class="contact-item"><small>Telefon 1</small><a href="tel:+994502104867">050 210 48 67</a></div>
+            <div class="contact-item"><small>Telefon 2</small><a href="tel:+994552104867">055 210 48 67</a></div>
+            <div class="contact-item"><small>E-poçt</small><a href="mailto:bargushad@bk.ru">bargushad@bk.ru</a></div>
+          </div>
+        </div>
+        <div class="contact-note">
+          <div class="section-kicker">ZILAN-M MMC</div>
+          <h3>Bizə sorğunuzu göndərin</h3>
+          <p>Müraciətinizdə məhsulun ölçüsünü, polad markasını və tələb olunan miqdarı qeyd edə bilərsiniz.</p>
+          <a class="btn btn-primary" href="mailto:bargushad@bk.ru?subject=Katanka%20%C3%BCzr%C9%99%20sor%C4%9Fu">E-poçt
+            göndər</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row"><span>© 2026 ZILAN-M MMC. Bütün hüquqlar qorunur.</span><span>Polad məhsulları üzrə
+        əlaqə</span></div>
+  </footer>
+</body>
+
+</html>
